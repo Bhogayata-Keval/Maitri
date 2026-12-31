@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Happy New Year... Dear</title>
-<meta name="claude:search" content="A playful seven-level New Year greeting for Maitri from her fiancé. She opens a festive door, lights wish lanterns, catches falling marigolds, matches pairs, spins a date wheel, walks seven steps of promises and reaches a letter about their wedding year. Raspberry, teal and marigold colours; made for phones. An interactive New Year card and mini game.">
+<meta name="claude:search" content="A playful seven-chapter New Year greeting for Maitri from her fiancé. She opens a festive door, lights wish lanterns, catches falling marigolds, matches pairs, spins a date wheel, walks seven steps of promises and reaches a letter about their wedding year. Raspberry, teal and marigold colours; made for phones. An interactive New Year card and mini game.">
 <meta property="og:title" content="Happy New Year... Dear">
 <meta property="og:description" content="Someone’s at the door for you.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -65,8 +65,26 @@ h2:focus{outline:0}
 .fl{position:absolute;top:-76px;width:72px;height:72px;padding:4px;touch-action:none;animation:fall 4s linear forwards}
 .fl svg{width:100%;display:block}
 @keyframes fall{to{transform:translateY(540px) rotate(200deg)}}
+#bq{position:absolute;bottom:0;left:50%;height:92%;aspect-ratio:240/310;margin-left:calc(min(58vh,420px)*-.356);overflow:visible;pointer-events:none;transform:scale(.48);transform-origin:50% 100%;transition:transform 1.3s cubic-bezier(.3,1.3,.5,1)}
+#bq .b{opacity:0;transition:opacity .35s}#bq .b.in{opacity:1}
+#bq.gift{transform:none}#bq.hers{transform:translateY(8px) scale(1.12)}
+#arm{transform:translate(-190px,60px);transition:transform 1.1s .2s ease-out}#bq.gift #arm{transform:none}#bq.hers #arm{transform:translate(-190px,60px)}
+#start{z-index:1;margin-bottom:34%}
+#got{font-weight:600}#take{background:#8c1746;color:var(--cream);margin-top:14px}
 #match{background:#a92452}
-#cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:400px;margin:26px auto 16px}
+#cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;position:relative}
+#board{position:relative;max-width:400px;margin:26px auto 16px}
+#us{position:absolute;inset:0;width:100%;height:100%;border-radius:20px;transition:box-shadow .5s}
+#board:not(.found) #us *{animation-play-state:paused}
+.found #us{box-shadow:0 0 0 6px var(--cream)}
+.card.ok{visibility:hidden;transform:scale(0) rotate(40deg);pointer-events:none;transition:transform .5s .5s,visibility 0s 1s}
+.found #cards{pointer-events:none}
+.eye{transform-box:fill-box;transform-origin:50% 50%;animation:blink 4.5s infinite}.two .eye{animation-delay:-1.7s}
+@keyframes blink{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
+.sway{animation:sway 5s ease-in-out infinite;transform-origin:220px 400px}.two{animation-direction:reverse;transform-origin:70px 400px}
+@keyframes sway{0%,100%{transform:rotate(-.6deg)}50%{transform:rotate(.9deg)}}
+.wing{animation:wing 2.4s ease-in-out infinite;transform-origin:104px 126px}
+@keyframes wing{50%{transform:scaleX(.86)}}
 .card{aspect-ratio:1;border-radius:16px;background:#64102f;padding:12%;display:grid;place-items:center}
 .card::before{content:"?";font:36px "Yatra One",serif;color:#ffbd3d}
 .card svg{display:none;width:100%}.card.up{background:var(--cream)}.card.up::before{content:none}.card.up svg{display:block}
@@ -77,7 +95,13 @@ h2:focus{outline:0}
 #path li:nth-child(even){margin-left:28px}
 #path b{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:26px "Yatra One",serif;background:#7a1c4c;color:#ffd9c4}
 #path .on b{background:var(--gold);color:var(--night)}#path li:not(.on) span{color:#e3a9b8;font-weight:400}
-#mandap{display:block;width:min(100%,420px);margin:0 auto 22px}
+#couple{display:block;width:min(100%,420px);margin:0 auto 22px}
+.lean{animation:lean 5s ease-in-out infinite;transform-origin:200px 236px}
+@keyframes lean{50%{transform:rotate(1.2deg)}}
+.tw{animation:tw 3s ease-in-out infinite}.tw.b{animation-delay:-1.5s}
+@keyframes tw{50%{opacity:.35}}
+.hrt{animation:hrt 4s ease-in-out infinite}
+@keyframes hrt{50%{transform:translateY(-7px)}}
 #again{color:var(--night)}
 @media(min-width:700px){#grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-height:620px){h1{font-size:32px}#sky{padding-top:16px}}
@@ -122,29 +146,90 @@ h2:focus{outline:0}
 
 <section id="lamps"><h2>Six wishes for your 2027</h2><p>Tap a lantern to light it.</p><div id="grid"></div><p id="count" aria-live="polite">0 of 6 lit</p></section>
 
-<section id="catch"><h2>Catch the marigolds</h2><p>We’ll need plenty for the wedding. Tap 12 as they fall.</p>
-  <div id="field"><button class="pill" id="start">Start</button></div><p id="got" aria-live="polite">0 of 12 caught</p></section>
+<section id="catch"><h2>Catch the marigolds</h2><p>Tap 12 as they fall. I’m making something with them.</p>
+  <div id="field"><svg id="bq" viewBox="0 0 240 310" role="img" aria-label="A bouquet made from the marigolds you catch">
+      <path fill="#fff3dc" d="M26 112L70 84L120 100L170 84L214 112L134 268H106Z"/>
+      <path fill="#0e8a87" d="M70 150Q18 128 14 78Q62 88 88 140ZM170 150Q222 128 226 78Q178 88 152 140ZM104 100Q88 50 110 14Q132 50 122 100Z"/>
+      <g id="blooms"></g>
+      <path fill="#8c1746" d="M38 146Q120 200 202 146L136 266H104Z"/><path fill="#a92452" d="M120 173Q166 170 202 146L136 266H120Z"/>
+      <path fill="#8c1746" d="M104 264H136L156 306H84Z"/>
+      <text x="120" y="211" text-anchor="middle" font-family="Yatra One,serif" font-size="17" fill="#fff3dc">For Maitri</text>
+      <path fill="#ffbd3d" d="M120 262Q92 236 84 258Q84 276 120 266Q156 276 156 258Q148 236 120 262ZM102 258H138V270H102Z"/>
+      <g id="arm"><path fill="none" stroke="#0e8a87" stroke-width="40" d="M-150 372Q-40 330 62 286"/><path fill="none" stroke="#ffbd3d" stroke-width="42" d="M54 290L62 286.500"/>
+        <path fill="none" stroke="#a8623c" stroke-width="26" stroke-linecap="round" d="M70 283L98 272"/><path fill="none" stroke="#a8623c" stroke-width="10" stroke-linecap="round" d="M104 262H134M106 272H137M104 282H133"/></g>
+    </svg><button class="pill" id="start">Start</button></div><p id="got" aria-live="polite">0 of 12 caught</p><button class="pill" id="take" hidden>Take the bouquet</button></section>
 
-<section id="match"><h2>Find the pairs</h2><p>Everything is better in twos. We would know.</p><div id="cards"></div><p id="pairs" aria-live="polite">0 of 6 pairs</p></section>
+<section id="match"><h2>Find the pairs</h2><p>Everything is better in twos. We would know.</p><div id="board">
+    <svg id="us" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" role="img" aria-label="A cartoon of Maitri and Keval smiling together in front of a butterfly mural">
+      <defs><clipPath id="tiles"></clipPath></defs><g id="pic" clip-path="url(#tiles)">
+      <path fill="#ffe9cf" d="M0 0H300V400H0Z"/>
+      <path fill="none" stroke="#5b4a52" stroke-width="3" d="M52 0V24M72 0V38M92 0V52M112 0V64M232 100V150M246 104V166M260 110V182M274 120V196"/>
+      <path fill="#7fae3f" d="M188 0H300V212Q276 206 272 178Q240 170 244 136Q218 124 228 92Q206 70 214 40Q190 26 188 0Z"/><path fill="#f2c230" d="M236 18a13 13 0 1 1 1 0ZM262 78a16 16 0 1 1 1 0ZM284 146a12 12 0 1 1 1 0ZM250 128a8 8 0 1 1 1 0Z"/>
+      <path fill="#46a3d9" d="M0 0H28L132 72L300 236V400H0Z"/><path fill="none" stroke="#2f86bb" stroke-width="5" d="M28 0L132 72L300 236"/>
+      <g class="wing"><path fill="#ffd23f" stroke="#2b2320" stroke-width="3" d="M103 126Q108 62 70 50Q50 48 38 62Q4 56 3 74Q12 108 54 126Q82 138 103 126Z"/><path fill="none" stroke="#2b2320" stroke-width="2" d="M100 122L66 54M100 122L38 64M100 122L14 88M84 66L58 80L36 104M96 84L74 96L60 122"/><g fill="#2b2320"><circle cx="20" cy="76" r="4"/><circle cx="36" cy="72" r="4"/><circle cx="54" cy="62" r="4"/><circle cx="72" cy="60" r="4"/><circle cx="88" cy="72" r="4"/></g></g>
+      <path fill="#ffd23f" stroke="#2b2320" stroke-width="3" d="M106 126Q108 98 132 94Q146 110 138 150Q116 146 106 126Z"/>
+      <path fill="#f58a78" d="M238 214Q226 192 232 186Q242 196 244 206Q238 184 243 180Q250 190 250 206Q252 188 258 190Q258 206 252 220Z"/>
+      <g fill="#ffc42e"><circle cx="284" cy="206" r="7"/><circle cx="294" cy="214" r="7"/><circle cx="292" cy="226" r="7"/><circle cx="278" cy="228" r="7"/><circle cx="272" cy="216" r="7"/></g><circle cx="284" cy="218" r="7" fill="#a5571f"/>
+      <g class="sway">
+        <path fill="#bd8259" d="M150 146H207V200L178 226L150 206Z"/>
+        <path fill="#5d2145" d="M124 226Q146 190 158 188L178 224L208 180Q226 202 256 214Q300 232 302 270V402H126Z"/>
+        <path fill="#7a2f5b" d="M178 224L208 174L224 197L206 238ZM178 224L156 182L146 194L160 238Z"/><path fill="none" stroke="#451632" stroke-width="2" d="M178 226L170 402"/><g fill="#2f0c22"><circle cx="172" cy="256" r="3"/><circle cx="169" cy="312" r="3"/><circle cx="167" cy="366" r="3"/></g>
+        <path fill="#1f2a3c" d="M233 204Q254 210 266 224Q246 290 262 352L270 402H242Q206 336 214 270Q218 228 233 204Z"/><path fill="none" stroke="#4a5a75" stroke-width="2" stroke-dasharray="4 4" d="M239 210Q218 270 226 316Q232 352 250 398"/><path fill="#fff3dc" d="M228 243l11 4-2 6-11-4z"/>
+        <ellipse cx="139" cy="116" rx="8" ry="14" fill="#bd8259"/><ellipse cx="223" cy="116" rx="8" ry="14" fill="#bd8259"/>
+        <path fill="#d59c74" d="M140 88Q138 54 180 46Q222 54 222 90Q224 130 210 151Q196 171 181 171Q164 171 152 151Q140 130 140 88Z"/>
+        <path fill="#4a2f2a" opacity=".4" d="M142 122Q146 172 181 172Q214 172 220 122Q214 142 204 146Q181 138 158 146Q148 142 142 122Z"/>
+        <path fill="#1c1518" d="M136 108Q118 62 144 42Q160 16 200 25Q238 32 240 76Q240 96 229 108Q223 100 222 86Q214 64 198 54Q178 64 158 62Q144 74 141 104Z"/><path fill="none" stroke="#43343a" stroke-width="2.500" stroke-linecap="round" d="M160 40Q186 30 210 44M154 50Q176 42 192 46"/>
+        <path fill="none" stroke="#1c1518" stroke-width="5" stroke-linecap="round" d="M148 80Q160 72 173 78M192 78Q206 73 217 82"/>
+        <g class="eye"><ellipse cx="161" cy="93" rx="8.500" ry="5" fill="#fff"/><circle cx="162" cy="93" r="5" fill="#2a1712"/><circle cx="164" cy="91" r="1.500" fill="#fff"/><ellipse cx="205" cy="93" rx="8.500" ry="5" fill="#fff"/><circle cx="204" cy="93" r="5" fill="#2a1712"/><circle cx="206" cy="91" r="1.500" fill="#fff"/><path fill="none" stroke="#1c1518" stroke-width="2.500" stroke-linecap="round" d="M151 91Q161 84 171 91M195 91Q205 84 215 91"/></g>
+        <path fill="none" stroke="#a86a45" stroke-width="3" stroke-linecap="round" d="M179 96Q172 111 180 112Q188 114 192 109"/>
+        <path fill="#fff" stroke="#b0545a" stroke-width="3" stroke-linejoin="round" d="M165 131Q181 135 197 131Q192 142 181 142Q170 142 165 131Z"/>
+        <path fill="#2a1a18" d="M152 128Q164 114 181 119Q198 114 210 128Q196 131 181 127Q166 131 152 128Z"/>
+      </g>
+      <g class="sway two">
+        <path fill="#2a1a1c" d="M8 402Q-8 300 8 215Q12 138 70 124Q130 120 142 182Q156 250 150 320Q148 370 138 402Z"/>
+        <path fill="#bd8259" d="M40 262H98V312Q146 326 164 354Q172 376 172 402H-2V332L40 312Z"/>
+        <path fill="#d3b3b8" d="M-2 334Q34 318 76 316Q112 318 138 330Q148 366 146 402H-2Z"/><path fill="none" stroke="#b08e95" stroke-width="2" d="M-2 350Q60 340 142 346"/>
+        <path fill="none" stroke="#e0a72e" stroke-width="2" d="M44 308Q46 340 62 356Q84 340 94 308"/><path fill="#1c1518" stroke="#e0a72e" stroke-width="2" d="M62 374l-9-9a5.500 5.500 0 0 1 9-7a5.500 5.500 0 0 1 9 7Z"/>
+        <path fill="#d59c74" d="M22 194Q24 148 74 140Q122 148 124 200Q122 250 98 270Q80 282 62 275Q26 256 22 194Z"/>
+        <path fill="#e88978" opacity=".45" d="M26 232a11 11 0 1 0 22 0a11 11 0 1 0-22 0ZM98 236a11 11 0 1 0 22 0a11 11 0 1 0-22 0Z"/>
+        <g transform="rotate(5 76 200)">
+          <path fill="none" stroke="#2a1a1c" stroke-width="4" stroke-linecap="round" d="M34 178Q48 169 64 176M88 176Q102 169 116 177"/>
+          <g class="eye"><ellipse cx="50" cy="200" rx="9.500" ry="6" fill="#fff"/><circle cx="51" cy="200" r="5.500" fill="#2a1712"/><circle cx="53" cy="198" r="2" fill="#fff"/><ellipse cx="101" cy="200" rx="9.500" ry="6" fill="#fff"/><circle cx="100" cy="200" r="5.500" fill="#2a1712"/><circle cx="102" cy="198" r="2" fill="#fff"/><path fill="none" stroke="#1c1518" stroke-width="2.500" stroke-linecap="round" d="M39 197Q50 187 61 196M90 196Q101 187 112 197"/></g>
+          <g fill="#fff" fill-opacity=".14" stroke="#0d6563" stroke-width="4.500"><rect x="26" y="183" width="46" height="33" rx="8"/><rect x="80" y="183" width="46" height="33" rx="8"/><path fill="none" d="M72 195Q76 190 80 195"/></g>
+          <path fill="none" stroke="#a86a45" stroke-width="3" stroke-linecap="round" d="M69 219Q69 225 76 225Q83 226 85 220"/>
+          <path fill="#fff" stroke="#b5485a" stroke-width="3.500" stroke-linejoin="round" d="M55 236Q75 243 95 236Q90 252 75 252Q60 252 55 236Z"/>
+        </g>
+        <path fill="#38242a" d="M54 131Q98 114 130 158Q152 210 150 300Q152 362 130 402H88Q112 350 116 290Q130 232 119 192Q100 152 54 131Z"/>
+        <path fill="#38242a" d="M58 131Q30 156 25 205Q20 262 32 316Q36 370 18 402H-6Q-4 300 6 215Q10 140 58 131Z"/>
+        <path fill="none" stroke="#5a4046" stroke-width="2.500" stroke-linecap="round" d="M92 136Q134 172 136 270M138 230Q142 320 120 384M22 168Q8 220 12 300"/>
+      </g>
+      <g fill="#f0405f" stroke="#fff3dc" stroke-width="2"><path class="hrt" d="M118 40l-13-13a8.500 8.500 0 0 1 13-10.500a8.500 8.500 0 0 1 13 10.500Z"/><path class="hrt" style="animation-delay:-2s" d="M22 40l-9-9a6 6 0 0 1 9-7.500a6 6 0 0 1 9 7.500Z"/></g>
+    </g></svg>
+    <div id="cards"></div></div><p id="pairs" aria-live="polite">0 of 6 pairs</p></section>
 
-<section id="spin"><h2>What do we do first?</h2><p>The wheel decides. No arguing with the wheel.</p>
+<section id="spin"><h2>Things we can do this year</h2><p>Spin for an idea. No rush, we have all year.</p>
   <div id="wheel"><svg viewBox="0 0 320 330" role="img" aria-label="Wheel of date ideas"><g transform="translate(0 10)"><circle cx="160" cy="160" r="158" fill="#fff3dc"/><g id="disc"></g><circle cx="160" cy="160" r="24" fill="#fff3dc"/><path fill="#8c1746" d="M160 171l-10-10a6.500 6.500 0 0 1 10-8a6.500 6.500 0 0 1 10 8Z"/></g><path fill="#4d0a30" d="M146 0H174L160 24Z"/></svg></div>
   <button class="pill" id="turn">Spin the wheel</button><p id="pick" aria-live="polite"></p></section>
 
 <section id="steps"><h2>Seven steps to us</h2><p>One promise for every step.</p><ol id="path"></ol><button class="pill" id="step">Take the first step</button></section>
 
 <section id="letter">
-  <svg id="mandap" viewBox="0 0 400 270" role="img" aria-label="The two of us under a flower-covered wedding canopy">
-    <path fill="#ff8a3d" d="M0 270V232Q200 196 400 232V270Z"/>
-    <path fill="#8c1746" d="M40 66Q130 58 200 14Q270 58 360 66V92H40Z"/><path fill="#a92452" d="M200 14Q270 58 360 66V92H200Z"/>
-    <path fill="#fff3dc" d="M52 92h18v150H52zM330 92h18v150h-18z"/><path fill="#f3d3ae" d="M64 92h6v150h-6zM342 92h6v150h-6z"/>
-    <path fill="#0e8a87" d="M40 88H360V98H40z"/><g id="flowers"></g>
-    <path fill="#4d0a30" d="M36 240H364V252H36z"/>
-    <path fill="#fff3dc" d="M146 158Q170 146 192 160L196 240H140Z"/><path fill="#0e8a87" d="M156 153L170 151L180 240H164Z"/>
-    <circle cx="169" cy="130" r="17" fill="#a8623c"/><path fill="#a92452" d="M150 127Q152 104 170 104Q190 106 188 127Q168 116 150 127Z"/>
-    <path fill="#c4203f" d="M210 162Q232 146 254 162L274 240H200Z"/><path fill="#ff8a3d" d="M201 230H271L274 240H200Z"/>
-    <path fill="#c4203f" d="M213 168Q206 108 231 107Q258 108 251 168Z"/><circle cx="231" cy="131" r="16" fill="#a8623c"/><path fill="#4d0a30" d="M215 128Q218 113 231 113Q246 113 247 128Q238 120 231 119Q224 120 215 128Z"/><circle cx="231" cy="125" r="2.500" fill="#c4203f"/>
-    <path fill="none" stroke="#a8623c" stroke-width="9" stroke-linecap="round" d="M186 176Q200 204 216 178"/>
+  <svg id="couple" viewBox="0 0 400 270" role="img" aria-label="The two of us sitting close together on a hill, looking at the stars">
+    <defs><linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#4d0a30"/><stop offset=".6" stop-color="#8c1746"/><stop offset="1" stop-color="#f0606b"/></linearGradient><clipPath id="frame"><rect width="400" height="270" rx="24"/></clipPath></defs>
+    <g clip-path="url(#frame)">
+      <path fill="url(#dusk)" d="M0 0H400V270H0Z"/><circle cx="318" cy="62" r="27" fill="#fff3dc"/>
+      <g class="tw" fill="#ffbd3d"><circle cx="48" cy="52" r="3"/><circle cx="142" cy="34" r="2.500"/><circle cx="250" cy="40" r="3"/><circle cx="366" cy="128" r="2.500"/></g>
+      <g class="tw b" fill="#fff3dc"><circle cx="92" cy="92" r="2.500"/><circle cx="34" cy="136" r="2.500"/><circle cx="276" cy="112" r="2.500"/><circle cx="196" cy="24" r="2"/></g>
+      <path fill="#a92452" d="M0 204Q90 164 190 200T400 184V270H0Z"/><path fill="#2f051c" d="M0 270V246Q200 204 400 246V270Z"/>
+      <path class="hrt" fill="#ffbd3d" d="M200 100l-13-13a8.500 8.500 0 0 1 13-10.500a8.500 8.500 0 0 1 13 10.500Z"/>
+      <g class="lean">
+        <path fill="#0e8a87" d="M144 236Q140 170 164 162Q178 157 192 163Q208 172 205 236Z"/>
+        <path fill="#a8623c" d="M171 148h14v16q-7 6-14 0z"/><circle cx="160" cy="138" r="4" fill="#a8623c"/><circle cx="178" cy="134" r="18" fill="#2a1016"/>
+        <path fill="#ffbd3d" d="M198 236Q194 178 212 171Q224 166 237 172Q256 182 254 236Z"/>
+        <path fill="none" stroke="#0a6f6d" stroke-width="13" stroke-linecap="round" d="M190 176Q216 200 240 199"/><circle cx="245" cy="199" r="6.500" fill="#a8623c"/>
+        <path fill="#3b141c" d="M197 142Q199 122 216 122Q236 124 237 146Q239 170 235 192Q222 201 209 192Q209 168 201 156Q196 150 197 142Z"/>
+      </g>
+    </g>
   </svg>
   <h2>Dear Maitri,</h2>
   <div><p>I have wished people a happy new year all my life. This is the first time I already know it will be the best one.</p>
@@ -153,12 +238,12 @@ h2:focus{outline:0}
   <p>Your name means friendship and loving-kindness, and that is exactly what you have brought into my life. Of everything this year could give me, you are the part I’m most grateful for.</p>
   <p>So happy new year, my love. Two more months, and then all the years after that.</p>
   <p id="sign">Yours, always. Keval</p></div>
-  <button class="pill" id="boom">Celebrate us</button><button class="skip" id="again">Play again from level 1</button></section>
+  <button class="pill" id="boom">Celebrate us</button><button class="skip" id="again">Start again from the beginning</button></section>
 </main>
 <script>{
 // Edit these to make it yours
-const WISHES=['Mornings that never rush you','Laughs that make your cheeks hurt','A trip you’ll talk about for years','Good news when you least expect it','Dessert first, no questions asked','Me, by your side for all of it'];
-const DATES=[['Sunrise chai','Sunrise chai it is. I’ll set the alarm.'],['Road trip','Road trip! You’re in charge of the playlist.'],['Dance class','Dance class. Your toes have my apologies.'],['Movie night','Movie night. You pick, I bring popcorn.'],['Cook together','We cook together. Backup plan: takeout.'],['Stargazing','Stargazing. Blankets and snacks included.']];
+const WISHES=['Mornings that never rush you','Laughs that make your cheeks hurt','Trips that make sweet memories','Good news when you least expect it','Dessert first, no questions asked','Me, by your side for all of it'];
+const DATES=[['Sunrise chai','Sunrise chai it is. I’ll set the alarm.'],['Road trip','Road trip! You’re in charge of the playlist.'],['Dinner Date','Dinner Date! Dress up, I’m booking the table.'],['Movie night','Movie night. You pick, I bring popcorn.'],['Cook together','We cook together. Backup plan: takeout.'],['Stargazing','Stargazing. Blankets and snacks included.']];
 const STEPS=['To make the chai when mornings are hard','To listen first and fix things second','To share dessert, even the last bite','To choose us on the busy days too','To love your family as my own','To laugh with you, and mostly at myself','To be your best friend. Your name asked for it first.'];
 const NEXT=['Come in, make a wish','It’s raining flowers','Now find my match','Take me on a date','Walk with me','Read my heart']; // button after each part
 const MIDNIGHT=new Date(2027,0,1); // midnight wherever she is
@@ -186,14 +271,14 @@ const tick=n=>{const d=Math.min((n-last)/1000,.04);last=n;g.clearRect(0,0,innerW
   g.globalAlpha=1;if(P.length)requestAnimationFrame(tick);else run=0};
 const show=n=>{for(let i=0;i<n;i++)setTimeout(()=>burst(innerWidth*(.12+Math.random()*.76),innerHeight*(.1+Math.random()*.45)),i*280)};
 
-// Levels: each one unlocks the next; progress is remembered on this phone
+// Chapters: each one unlocks the next; progress is remembered on this phone
 const L=['sky','lamps','catch','match','spin','steps','letter'].map($),mem=v=>{try{if(v===undefined)return+localStorage.getItem('level')||0;localStorage.setItem('level',v)}catch{return 0}};
 let at=Math.min(mem()||0,L.length-1);
 $('bar').innerHTML=L.map(()=>'<i></i>').join('');
 const paint=()=>{L.forEach((e,i)=>e.hidden=i>at);[...$('bar').children].forEach((e,i)=>e.classList.toggle('on',i<=at))};
 const go=n=>{if(n>at){at=n;mem(n);paint()}const h=L[n].querySelector('h2');h.tabIndex=-1;h.focus({preventScroll:true});L[n].scrollIntoView({behavior:still?'auto':'smooth'});if(n==L.length-1)setTimeout(()=>show(10),900)};
 L.forEach((e,i)=>{if(!i)return;const last=i==L.length-1;
-  e.insertAdjacentHTML('afterbegin',`<p class="lv">${last?'Level 7, the last one':`Level ${i+1} of ${L.length}`}</p>`);
+  e.insertAdjacentHTML('afterbegin',`<p class="lv">${last?'The last chapter':`Chapter ${i+1} of ${L.length}`}</p>`);
   if(!last){e.insertAdjacentHTML('beforeend','<button class="skip">Skip, I’m impatient</button>');e.lastChild.onclick=()=>go(i+1)}});
 const win=i=>{const b=L[i].lastElementChild;b.className='pill next';b.textContent=NEXT[i];show(6)};
 paint();
@@ -224,12 +309,15 @@ WISHES.forEach((w,i)=>$('lamp'+i).onclick=e=>{const b=e.currentTarget;if(b.class
 // Marigolds
 const petals=(n,rad,k)=>Array.from({length:n},(_,i)=>`<circle cx="${32+rad*Math.cos(i/n*6.283)}" cy="${32+rad*Math.sin(i/n*6.283)}" r="7" fill="${k}"/>`).join('');
 const MARI=`<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="24" fill="#ff8a3d"/>${petals(12,22,'#ff8a3d')}${petals(9,13,'#ffbd3d')}<circle cx="32" cy="32" r="9" fill="#d9572b"/></svg>`;
+// The bouquet: every caught flower takes its place in it
+$('blooms').innerHTML=[[98,154],[144,154],[120,126],[72,128],[168,128],[102,94],[140,94],[54,98],[186,98],[84,66],[156,66],[120,50]].reverse().map(([x,y])=>`<g class="b"><g transform="translate(${x-29} ${y-29}) scale(.9)">${MARI.replace(/<\/?svg[^>]*>/g,'')}</g></g>`).join('');
 let got=0,timer;
 const drop=()=>{const F=$('field');if(F.querySelectorAll('.fl').length>6)return;const b=document.createElement('button');b.className='fl';b.innerHTML=MARI;b.setAttribute('aria-label','Catch marigold');
   b.style.left=Math.random()*(F.clientWidth-72)+'px';if(still)b.style.top=Math.random()*(F.clientHeight-72)+'px';else b.style.animationDuration=3.6+Math.random()*1.6+'s';
-  const hit=e=>{if(!b.isConnected||got>=12)return;const q=b.getBoundingClientRect();b.remove();burst(q.x+36,q.y+36);got++;$('got').textContent=`${got} of 12 caught`;
-    if(got==12){clearInterval(timer);F.querySelectorAll('.fl').forEach(x=>x.remove());$('got').textContent='12 caught. The garlands are sorted.';F.innerHTML=`<div style="width:44%">${MARI}</div>`;win(2)}};
+  const hit=e=>{if(!b.isConnected||got>=12)return;const q=b.getBoundingClientRect();b.remove();burst(q.x+36,q.y+36);got++;$('blooms').children[12-got].classList.add('in');$('got').textContent=`${got} of 12 caught`;
+    if(got==12){clearInterval(timer);F.querySelectorAll('.fl').forEach(x=>x.remove());$('got').textContent='For you, Maitri. Every flower you caught.';$('bq').classList.add('gift');$('take').hidden=false;show(3)}};
   b.onpointerdown=b.onclick=hit;b.onanimationend=()=>b.remove();F.append(b)};
+$('take').onclick=()=>{$('take').remove();$('bq').classList.add('hers');$('got').textContent='They look even prettier with you.';win(2)};
 $('start').onclick=()=>{$('start').remove();drop();timer=setInterval(drop,650)};
 
 // Pairs
@@ -240,11 +328,13 @@ const ICON=[['Ring','<circle cx="32" cy="40" r="17" fill="none" stroke="#d98a12"
 ['Chai','<path fill="none" stroke="#0e8a87" stroke-width="5" d="M46 30H54Q58 42 44 44"/><path fill="#0e8a87" d="M12 24H48L44 54H16Z"/><path fill="#c9793a" d="M12 24H48L47 31H13Z"/><path fill="none" stroke="#8c1746" stroke-width="3" stroke-linecap="round" d="M24 17Q20 12 24 7M36 17Q32 12 36 7"/>'],
 ['Dhol','<path fill="#c4203f" d="M12 14Q32 4 52 14V50Q32 60 12 50Z"/><path fill="none" stroke="#ffbd3d" stroke-width="3" d="M12 18L22 52L32 18L42 52L52 18"/><ellipse cx="32" cy="14" rx="20" ry="7" fill="#f3d3ae"/>']];
 const deck=[...ICON,...ICON].map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]);
+// A matched card uncovers the block of the picture behind it
+const tile=k=>{const q=document.createElementNS('http://www.w3.org/2000/svg','rect');for(const[a,v]of Object.entries({x:k%3*100-1,y:(k/3|0)*100-1,width:102,height:102}))q.setAttribute(a,v);$('tiles').append(q)};
 let up=[],pairs=0;
 $('cards').innerHTML=deck.map(([,v],i)=>`<button class="card" id="card${i}" aria-label="Card ${i+1}, face down"><svg viewBox="0 0 64 64" aria-hidden="true">${v}</svg></button>`).join('');
 const face=(i,on)=>{$('card'+i).classList.toggle('up',on);$('card'+i).setAttribute('aria-label',on?deck[i][0]:`Card ${i+1}, face down`)};
 deck.forEach((v,i)=>$('card'+i).onclick=()=>{if(up.length>1||$('card'+i).classList.contains('up'))return;face(i,true);up.push(i);if(up.length<2)return;
-  const[a,b]=up;if(deck[a][0]==deck[b][0]){up=[];pairs++;for(const k of[a,b])$('card'+k).classList.add('ok');$('pairs').textContent=pairs<6?`${pairs} of 6 pairs`:'All paired up. Just like us.';if(pairs==6)win(3)}
+  const[a,b]=up;if(deck[a][0]==deck[b][0]){up=[];pairs++;for(const k of[a,b]){$('card'+k).classList.add('ok');setTimeout(()=>tile(k),450)}$('pairs').textContent=pairs<6?`${pairs} of 6 pairs`:'And the best pair of all: you and me.';if(pairs==6)setTimeout(()=>{$('board').classList.add('found');$('pic').removeAttribute('clip-path');$('us').removeAttribute('aria-hidden');win(3)},1100)}
   else setTimeout(()=>{face(a,false);face(b,false);up=[]},850)});
 
 // Wheel
@@ -262,8 +352,6 @@ $('step').onclick=()=>{const l=$('path').children[walked];l.className='on';l.las
   if(walked<7)$('step').textContent=walked<6?'Take another step':'Take the last step';else{$('step').remove();win(5)}};
 
 // Letter
-let fl='';for(let i=0;i<=32;i++){const u=i%8/8;fl+=`<circle cx="${48+i*9.5}" cy="${98+(i==32?0:80*u*(1-u))}" r="6" fill="${i%2?'#ff8a3d':'#fff3dc'}"/>`}
-$('flowers').innerHTML=fl;
 $('boom').onclick=()=>show(14);
 $('again').onclick=()=>{mem(0);scrollTo(0,0);location.reload()};
 }</script></body></html>
