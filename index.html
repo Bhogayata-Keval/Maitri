@@ -251,8 +251,8 @@ h2:focus{outline:0}
 <script>{
 // Edit these to make it yours
 const WISHES=['Mornings that never rush you','Laughs that make your cheeks hurt','Trips that make sweet memories','Good news when you least expect it','Dessert first, no questions asked','Me, by your side for all of it'];
-const DATES=[['Sunrise chai','Sunrise chai it is. I’ll set the alarm.'],['Road trip','Road trip! You’re in charge of the playlist.'],['Dinner Date','Dinner Date! Dress up, I’m booking the table.'],['Movie night','Movie night. You pick, I bring popcorn.'],['Cook together','We cook together. Backup plan: takeout.'],['Stargazing','Stargazing. Blankets and snacks included.']];
-const STEPS=['To make the chai when mornings are hard','To listen first and fix things second','To share dessert, even the last bite','To choose us on the busy days too','To love your family as my own','To laugh with you, and mostly at myself','To be your best friend. Your name asked for it first.'];
+const DATES=[['Sunrise coffee','Sunrise coffee it is. I’ll set the alarm.'],['Road trip','Road trip! You’re in charge of the playlist.'],['Dinner Date','Dinner Date! Dress up, I’m booking the table.'],['Movie night','Movie night. You pick, I bring popcorn.'],['Cook together','We cook together. Backup plan: takeout.'],['Stargazing','Stargazing. Blankets and snacks included.']];
+const STEPS=['To make the coffee when mornings are hard','To listen first and fix things second','To share dessert, even the last bite','To choose us on the busy days too','To love your family as my own','To laugh with you, and mostly at myself','To be your best friend. Your name asked for it first.'];
 const NEXT=['Come in, make a wish','It’s raining flowers','Now find my match','Take me on a date','Walk with me','Read my heart']; // button after each part
 const MIDNIGHT=new Date(2027,0,1); // midnight wherever she is
 
@@ -333,7 +333,7 @@ const ICON=[['Ring','<circle cx="32" cy="40" r="17" fill="none" stroke="#d98a12"
 ['Diya','<path fill="#f0606b" d="M32 6Q46 24 32 34Q18 24 32 6Z"/><path fill="#8c1746" d="M6 34H58Q52 56 32 56Q12 56 6 34Z"/>'],
 ['Marigold',MARI.replace(/<\/?svg[^>]*>/g,'')],
 ['Heart','<path fill="#c4203f" d="M32 56L9 33A13 13 0 0 1 32 17A13 13 0 0 1 55 33Z"/>'],
-['Chai','<path fill="none" stroke="#0e8a87" stroke-width="5" d="M46 30H54Q58 42 44 44"/><path fill="#0e8a87" d="M12 24H48L44 54H16Z"/><path fill="#c9793a" d="M12 24H48L47 31H13Z"/><path fill="none" stroke="#8c1746" stroke-width="3" stroke-linecap="round" d="M24 17Q20 12 24 7M36 17Q32 12 36 7"/>'],
+['Coffee','<path fill="none" stroke="#0e8a87" stroke-width="5" d="M46 30H54Q58 42 44 44"/><path fill="#0e8a87" d="M12 24H48L44 54H16Z"/><path fill="#c9793a" d="M12 24H48L47 31H13Z"/><path fill="none" stroke="#8c1746" stroke-width="3" stroke-linecap="round" d="M24 17Q20 12 24 7M36 17Q32 12 36 7"/>'],
 ['Dhol','<path fill="#c4203f" d="M12 14Q32 4 52 14V50Q32 60 12 50Z"/><path fill="none" stroke="#ffbd3d" stroke-width="3" d="M12 18L22 52L32 18L42 52L52 18"/><ellipse cx="32" cy="14" rx="20" ry="7" fill="#f3d3ae"/>']];
 const deck=[...ICON,...ICON].map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]);
 // A matched card uncovers the block of the picture behind it
