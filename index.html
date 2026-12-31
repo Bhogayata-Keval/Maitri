@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Maitri's 2027 portal</title>
-<meta name="claude:search" content="A playful New Year greeting page for Maitri. She taps a festive arched door to open 2027, sets off fireworks, lights six wish lanterns, spins a date-idea wheel and reads a short letter. Raspberry night sky with marigold garlands; made for phones. An interactive New Year card.">
+<title>Happy New Year... Dear</title>
+<meta name="claude:search" content="A playful seven-level New Year greeting for Maitri from her fiancé. She opens a festive door, lights wish lanterns, catches falling marigolds, matches pairs, spins a date wheel, walks seven steps of promises and reaches a letter about their wedding year. Raspberry, teal and marigold colours; made for phones. An interactive New Year card and mini game.">
+<meta property="og:title" content="Happy New Year... Dear">
+<meta property="og:description" content="Someone’s at the door for you.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#4d0a30">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Yatra+One&display=swap">
@@ -51,11 +53,38 @@ section>p{max-width:36ch;margin:10px auto 0}
 #sign{font:400 30px "Yatra One",serif}
 #letter .pill{background:#8c1746;color:var(--cream)}
 #letter :focus-visible{outline-color:#4d0a30}
+[hidden]{display:none!important}
+#bar{position:fixed;inset:0 0 auto;z-index:8;display:flex;gap:3px;padding:4px;pointer-events:none}
+#bar i{flex:1;height:5px;border-radius:3px;background:#2f051c66}#bar i.on{background:var(--gold);box-shadow:0 0 0 1px #4d0a30}
+section .lv{font-weight:700;margin:0 auto 6px}
+h2:focus{outline:0}
+.next{display:block;margin:20px auto 0}
+.skip{display:block;margin:14px auto 0;min-height:44px;padding:8px 16px;text-decoration:underline;text-underline-offset:4px}
+#catch{background:var(--cream);color:var(--night)}#catch :focus-visible{outline-color:var(--night)}
+#field{position:relative;height:min(58vh,420px);max-width:640px;margin:24px auto 14px;border-radius:22px;overflow:hidden;background:linear-gradient(#f0606b,#ffbd9a);display:grid;place-items:center}
+.fl{position:absolute;top:-76px;width:72px;height:72px;padding:4px;touch-action:none;animation:fall 4s linear forwards}
+.fl svg{width:100%;display:block}
+@keyframes fall{to{transform:translateY(540px) rotate(200deg)}}
+#match{background:#a92452}
+#cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:400px;margin:26px auto 16px}
+.card{aspect-ratio:1;border-radius:16px;background:#64102f;padding:12%;display:grid;place-items:center}
+.card::before{content:"?";font:36px "Yatra One",serif;color:#ffbd3d}
+.card svg{display:none;width:100%}.card.up{background:var(--cream)}.card.up::before{content:none}.card.up svg{display:block}
+.card.ok{background:var(--gold)}
+#steps{background:var(--night)}
+#path{list-style:none;padding:0;margin:28px auto 20px;max-width:440px;display:grid;gap:12px;text-align:left}
+#path li{display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:center;min-height:60px;font-weight:600;font-size:18px;line-height:1.35}
+#path li:nth-child(even){margin-left:28px}
+#path b{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:26px "Yatra One",serif;background:#7a1c4c;color:#ffd9c4}
+#path .on b{background:var(--gold);color:var(--night)}#path li:not(.on) span{color:#e3a9b8;font-weight:400}
+#mandap{display:block;width:min(100%,420px);margin:0 auto 22px}
+#again{color:var(--night)}
 @media(min-width:700px){#grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-height:620px){h1{font-size:32px}#sky{padding-top:16px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <canvas id="fx" aria-hidden="true"></canvas>
+<div id="bar" aria-hidden="true"></div>
 <main>
 <div id="sky">
   <svg id="land" viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -93,21 +122,44 @@ section>p{max-width:36ch;margin:10px auto 0}
 
 <section id="lamps"><h2>Six wishes for your 2027</h2><p>Tap a lantern to light it.</p><div id="grid"></div><p id="count" aria-live="polite">0 of 6 lit</p></section>
 
+<section id="catch"><h2>Catch the marigolds</h2><p>We’ll need plenty for the wedding. Tap 12 as they fall.</p>
+  <div id="field"><button class="pill" id="start">Start</button></div><p id="got" aria-live="polite">0 of 12 caught</p></section>
+
+<section id="match"><h2>Find the pairs</h2><p>Everything is better in twos. We would know.</p><div id="cards"></div><p id="pairs" aria-live="polite">0 of 6 pairs</p></section>
+
 <section id="spin"><h2>What do we do first?</h2><p>The wheel decides. No arguing with the wheel.</p>
   <div id="wheel"><svg viewBox="0 0 320 330" role="img" aria-label="Wheel of date ideas"><g transform="translate(0 10)"><circle cx="160" cy="160" r="158" fill="#fff3dc"/><g id="disc"></g><circle cx="160" cy="160" r="24" fill="#fff3dc"/><path fill="#8c1746" d="M160 171l-10-10a6.500 6.500 0 0 1 10-8a6.500 6.500 0 0 1 10 8Z"/></g><path fill="#4d0a30" d="M146 0H174L160 24Z"/></svg></div>
   <button class="pill" id="turn">Spin the wheel</button><p id="pick" aria-live="polite"></p></section>
 
-<section id="letter"><h2>Dear Maitri,</h2>
-  <div><p>Your name means friendship and loving-kindness. Whoever chose it knew exactly what they were doing.</p>
-  <p>Thank you for being my favourite person in every ordinary day of this year. I can’t wait for the big moments ahead, but I’m just as excited for the small ones: the chai, the silly jokes, the “have you reached home?” messages.</p>
-  <p>Here’s to 2027, and to every year after it, with you.</p>
-  <p id="sign">Yours, Keval</p></div>
-  <button class="pill" id="boom">One more round of fireworks</button></section>
+<section id="steps"><h2>Seven steps to us</h2><p>One promise for every step.</p><ol id="path"></ol><button class="pill" id="step">Take the first step</button></section>
+
+<section id="letter">
+  <svg id="mandap" viewBox="0 0 400 270" role="img" aria-label="The two of us under a flower-covered wedding canopy">
+    <path fill="#ff8a3d" d="M0 270V232Q200 196 400 232V270Z"/>
+    <path fill="#8c1746" d="M40 66Q130 58 200 14Q270 58 360 66V92H40Z"/><path fill="#a92452" d="M200 14Q270 58 360 66V92H200Z"/>
+    <path fill="#fff3dc" d="M52 92h18v150H52zM330 92h18v150h-18z"/><path fill="#f3d3ae" d="M64 92h6v150h-6zM342 92h6v150h-6z"/>
+    <path fill="#0e8a87" d="M40 88H360V98H40z"/><g id="flowers"></g>
+    <path fill="#4d0a30" d="M36 240H364V252H36z"/>
+    <path fill="#fff3dc" d="M146 158Q170 146 192 160L196 240H140Z"/><path fill="#0e8a87" d="M156 153L170 151L180 240H164Z"/>
+    <circle cx="169" cy="130" r="17" fill="#a8623c"/><path fill="#a92452" d="M150 127Q152 104 170 104Q190 106 188 127Q168 116 150 127Z"/>
+    <path fill="#c4203f" d="M210 162Q232 146 254 162L274 240H200Z"/><path fill="#ff8a3d" d="M201 230H271L274 240H200Z"/>
+    <path fill="#c4203f" d="M213 168Q206 108 231 107Q258 108 251 168Z"/><circle cx="231" cy="131" r="16" fill="#a8623c"/><path fill="#4d0a30" d="M215 128Q218 113 231 113Q246 113 247 128Q238 120 231 119Q224 120 215 128Z"/><circle cx="231" cy="125" r="2.500" fill="#c4203f"/>
+    <path fill="none" stroke="#a8623c" stroke-width="9" stroke-linecap="round" d="M186 176Q200 204 216 178"/>
+  </svg>
+  <h2>Dear Maitri,</h2>
+  <div><p>I have wished people a happy new year all my life. This is the first time I already know it will be the best one.</p>
+  <p>Because in two months, I get to marry you.</p>
+  <p>2027 is the year “you and me” becomes “us”, officially, with everyone we love watching. It’s the year I stop saying goodbye at the end of the day, and coming home starts to mean coming home to you.</p>
+  <p>Your name means friendship and loving-kindness, and that is exactly what you have brought into my life. Of everything this year could give me, you are the part I’m most grateful for.</p>
+  <p>So happy new year, my love. Two more months, and then all the years after that.</p>
+  <p id="sign">Yours, always. Keval</p></div>
+  <button class="pill" id="boom">Celebrate us</button><button class="skip" id="again">Play again from level 1</button></section>
 </main>
 <script>{
 // Edit these to make it yours
 const WISHES=['Mornings that never rush you','Laughs that make your cheeks hurt','A trip you’ll talk about for years','Good news when you least expect it','Dessert first, no questions asked','Me, by your side for all of it'];
 const DATES=[['Sunrise chai','Sunrise chai it is. I’ll set the alarm.'],['Road trip','Road trip! You’re in charge of the playlist.'],['Dance class','Dance class. Your toes have my apologies.'],['Movie night','Movie night. You pick, I bring popcorn.'],['Cook together','We cook together. Backup plan: takeout.'],['Stargazing','Stargazing. Blankets and snacks included.']];
+const STEPS=['To make the chai when mornings are hard','To listen first and fix things second','To share dessert, even the last bite','To choose us on the busy days too','To love your family as my own','To laugh with you, and mostly at myself','To be your best friend. Your name asked for it first.'];
 const MIDNIGHT=new Date(2027,0,1); // midnight wherever she is
 
 const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -133,19 +185,31 @@ const tick=n=>{const d=Math.min((n-last)/1000,.04);last=n;g.clearRect(0,0,innerW
   g.globalAlpha=1;if(P.length)requestAnimationFrame(tick);else run=0};
 const show=n=>{for(let i=0;i<n;i++)setTimeout(()=>burst(innerWidth*(.12+Math.random()*.76),innerHeight*(.1+Math.random()*.45)),i*280)};
 
+// Levels: each one unlocks the next; progress is remembered on this phone
+const L=['sky','lamps','catch','match','spin','steps','letter'].map($),mem=v=>{try{if(v===undefined)return+localStorage.getItem('level')||0;localStorage.setItem('level',v)}catch{return 0}};
+let at=Math.min(mem()||0,L.length-1);
+$('bar').innerHTML=L.map(()=>'<i></i>').join('');
+const paint=()=>{L.forEach((e,i)=>e.hidden=i>at);[...$('bar').children].forEach((e,i)=>e.classList.toggle('on',i<=at))};
+const go=n=>{if(n>at){at=n;mem(n);paint()}const h=L[n].querySelector('h2');h.tabIndex=-1;h.focus({preventScroll:true});L[n].scrollIntoView({behavior:still?'auto':'smooth'});if(n==L.length-1)setTimeout(()=>show(10),900)};
+L.forEach((e,i)=>{if(!i)return;const last=i==L.length-1;
+  e.insertAdjacentHTML('afterbegin',`<p class="lv">${last?'Level 7, the last one':`Level ${i+1} of ${L.length}`}</p>`);
+  if(!last){e.insertAdjacentHTML('beforeend','<button class="skip">Skip this level</button>');e.lastChild.onclick=()=>go(i+1)}});
+const win=i=>{const b=L[i].lastElementChild;b.className='pill next';b.textContent=i+2==L.length?'Open the last level':`On to level ${i+2}`;show(6)};
+paint();
+
 // Door
 let open=false;
-const enter=()=>{if(open)return show(5);open=true;$('sky').classList.add('open');
-  $('title').textContent='Happy New Year, Maitri!';$('sub').textContent='2027 is lucky. It gets a whole year with you.';
-  $('go').textContent='More fireworks';$('door').setAttribute('aria-label','Set off more fireworks');setTimeout(()=>show(9),700)};
-$('door').onclick=$('go').onclick=enter;
+const enter=()=>{if(open)return show(5);open=true;if(!at)setTimeout(()=>show(9),700);$('sky').classList.add('open');
+  $('title').textContent='Happy New Year... Dear Maitri';$('sub').textContent='2027 is lucky. It gets a whole year with you.';
+  $('go').textContent='On to level 2';$('door').setAttribute('aria-label','Set off more fireworks')};
+$('door').onclick=enter;$('go').onclick=()=>open?go(1):enter();if(at)enter();
 $('sky').addEventListener('click',e=>{if(open&&!e.target.closest('button'))burst(e.clientX,e.clientY)});
 
 // Countdown
 let before=Date.now()<MIDNIGHT;
 const clock=()=>{const s=Math.ceil((MIDNIGHT-Date.now())/1000);
   if(s>0){const h=s/3600|0,m=(s%3600)/60|0;$('clock').textContent=`${h}h ${String(m).padStart(2,'0')}m ${String(s%60).padStart(2,'0')}s to midnight`}
-  else{$('clock').textContent='2027 is here. Scroll down for more';if(before){before=false;open?show(14):enter()}}};
+  else{$('clock').textContent='2027 is here';if(before){before=false;open?show(14):enter()}}};
 clock();setInterval(clock,1000);
 
 // Lanterns
@@ -154,7 +218,33 @@ let lit=0;
 WISHES.forEach((w,i)=>$('lamp'+i).onclick=e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;
   b.classList.add('on');b.textContent=w;b.removeAttribute('aria-label');b.style.animationDelay=-i*.7+'s';lit++;
   $('count').textContent=lit<WISHES.length?`${lit} of ${WISHES.length} lit`:'All lit. May every one come true.';
-  if(lit==WISHES.length)show(7)});
+  if(lit==WISHES.length)win(1)});
+
+// Marigolds
+const petals=(n,rad,k)=>Array.from({length:n},(_,i)=>`<circle cx="${32+rad*Math.cos(i/n*6.283)}" cy="${32+rad*Math.sin(i/n*6.283)}" r="7" fill="${k}"/>`).join('');
+const MARI=`<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="24" fill="#ff8a3d"/>${petals(12,22,'#ff8a3d')}${petals(9,13,'#ffbd3d')}<circle cx="32" cy="32" r="9" fill="#d9572b"/></svg>`;
+let got=0,timer;
+const drop=()=>{const F=$('field');if(F.querySelectorAll('.fl').length>6)return;const b=document.createElement('button');b.className='fl';b.innerHTML=MARI;b.setAttribute('aria-label','Catch marigold');
+  b.style.left=Math.random()*(F.clientWidth-72)+'px';if(still)b.style.top=Math.random()*(F.clientHeight-72)+'px';else b.style.animationDuration=3.6+Math.random()*1.6+'s';
+  const hit=e=>{if(!b.isConnected||got>=12)return;const q=b.getBoundingClientRect();b.remove();burst(q.x+36,q.y+36);got++;$('got').textContent=`${got} of 12 caught`;
+    if(got==12){clearInterval(timer);F.querySelectorAll('.fl').forEach(x=>x.remove());$('got').textContent='12 caught. The garlands are sorted.';F.innerHTML=`<div style="width:44%">${MARI}</div>`;win(2)}};
+  b.onpointerdown=b.onclick=hit;b.onanimationend=()=>b.remove();F.append(b)};
+$('start').onclick=()=>{$('start').remove();drop();timer=setInterval(drop,650)};
+
+// Pairs
+const ICON=[['Ring','<circle cx="32" cy="40" r="17" fill="none" stroke="#d98a12" stroke-width="6"/><path fill="#0e8a87" d="M22 10H42L48 18L32 32L16 18Z"/>'],
+['Diya','<path fill="#f0606b" d="M32 6Q46 24 32 34Q18 24 32 6Z"/><path fill="#8c1746" d="M6 34H58Q52 56 32 56Q12 56 6 34Z"/>'],
+['Marigold',MARI.replace(/<\/?svg[^>]*>/g,'')],
+['Heart','<path fill="#c4203f" d="M32 56L9 33A13 13 0 0 1 32 17A13 13 0 0 1 55 33Z"/>'],
+['Chai','<path fill="none" stroke="#0e8a87" stroke-width="5" d="M46 30H54Q58 42 44 44"/><path fill="#0e8a87" d="M12 24H48L44 54H16Z"/><path fill="#c9793a" d="M12 24H48L47 31H13Z"/><path fill="none" stroke="#8c1746" stroke-width="3" stroke-linecap="round" d="M24 17Q20 12 24 7M36 17Q32 12 36 7"/>'],
+['Dhol','<path fill="#c4203f" d="M12 14Q32 4 52 14V50Q32 60 12 50Z"/><path fill="none" stroke="#ffbd3d" stroke-width="3" d="M12 18L22 52L32 18L42 52L52 18"/><ellipse cx="32" cy="14" rx="20" ry="7" fill="#f3d3ae"/>']];
+const deck=[...ICON,...ICON].map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]);
+let up=[],pairs=0;
+$('cards').innerHTML=deck.map(([,v],i)=>`<button class="card" id="card${i}" aria-label="Card ${i+1}, face down"><svg viewBox="0 0 64 64" aria-hidden="true">${v}</svg></button>`).join('');
+const face=(i,on)=>{$('card'+i).classList.toggle('up',on);$('card'+i).setAttribute('aria-label',on?deck[i][0]:`Card ${i+1}, face down`)};
+deck.forEach((v,i)=>$('card'+i).onclick=()=>{if(up.length>1||$('card'+i).classList.contains('up'))return;face(i,true);up.push(i);if(up.length<2)return;
+  const[a,b]=up;if(deck[a][0]==deck[b][0]){up=[];pairs++;for(const k of[a,b])$('card'+k).classList.add('ok');$('pairs').textContent=pairs<6?`${pairs} of 6 pairs`:'All paired up. Just like us.';if(pairs==6)win(3)}
+  else setTimeout(()=>{face(a,false);face(b,false);up=[]},850)});
 
 // Wheel
 const N=DATES.length,A=360/N,F=['#f0606b','#ffbd3d','#8c1746'],pt=a=>{a=(a-90)*Math.PI/180;return`${160+150*Math.cos(a)} ${160+150*Math.sin(a)}`};
@@ -162,6 +252,17 @@ $('disc').innerHTML=DATES.map(([n],i)=>`<path fill="${F[i%3]}" d="M160 160L${pt(
 let rot=0;
 $('turn').onclick=()=>{const i=Math.random()*N|0,b=$('turn');b.disabled=true;$('pick').textContent='';
   const want=360-(i+.5)*A;rot+=1800+((want-rot%360)+360)%360;$('disc').style.transform=`rotate(${rot}deg)`;
-  setTimeout(()=>{$('pick').textContent=DATES[i][1];b.disabled=false;b.textContent='Spin again';show(2)},still?0:4100)};
-$('boom').onclick=()=>show(12);
+  setTimeout(()=>{$('pick').textContent=DATES[i][1];b.disabled=false;b.textContent='Spin again';win(4)},still?0:4100)};
+
+// Seven steps
+$('path').innerHTML=STEPS.map((_,i)=>`<li><b>${i+1}</b><span>${i==6?'The most important one':'A promise'}</span></li>`).join('');
+let walked=0;
+$('step').onclick=()=>{const l=$('path').children[walked];l.className='on';l.lastChild.textContent=STEPS[walked++];
+  if(walked<7)$('step').textContent=walked<6?'Take another step':'Take the last step';else{$('step').remove();win(5)}};
+
+// Letter
+let fl='';for(let i=0;i<=32;i++){const u=i%8/8;fl+=`<circle cx="${48+i*9.5}" cy="${98+(i==32?0:80*u*(1-u))}" r="6" fill="${i%2?'#ff8a3d':'#fff3dc'}"/>`}
+$('flowers').innerHTML=fl;
+$('boom').onclick=()=>show(14);
+$('again').onclick=()=>{mem(0);scrollTo(0,0);location.reload()};
 }</script></body></html>
