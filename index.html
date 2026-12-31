@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Maitri's 2027 portal</title>
+<meta name="claude:search" content="A playful New Year greeting page for Maitri. She taps a festive arched door to open 2027, sets off fireworks, lights six wish lanterns, spins a date-idea wheel and reads a short letter. Raspberry night sky with marigold garlands; made for phones. An interactive New Year card.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#4d0a30">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Yatra+One&display=swap">
+<style>
+:root{color-scheme:dark;--night:#4d0a30;--rasp:#8c1746;--coral:#f0606b;--gold:#ffbd3d;--cream:#fff3dc;--teal:#0e8a87}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--night);color:var(--cream);font:17px/1.5 Mukta,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2{font-family:"Yatra One",Mukta,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,10vw,52px)}h2{font-size:clamp(32px,8vw,46px)}
+p{margin:0;text-wrap:pretty}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--cream);outline-offset:4px}
+.pill{background:var(--gold);color:#4d0a30;font-weight:700;font-size:18px;min-height:52px;padding:10px 28px;border-radius:26px}
+.pill:active{transform:scale(.96)}.pill:disabled{opacity:.6}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+
+#sky{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;text-align:center;padding:26px 16px 22px;overflow:hidden;background:linear-gradient(#4d0a30,#8c1746 45%,#f0606b 82%)}
+#sky>*{position:relative}
+#land{position:absolute;inset:auto 0 0;width:100%;height:46%}
+#sub{margin-top:8px;max-width:34ch}
+#door{flex:1 1 300px;min-height:290px;width:100%;max-width:440px;padding:0;margin:14px 0 0;display:block}
+#door svg{display:block;width:100%;height:100%;max-height:60vh;max-height:60svh;margin:auto;overflow:visible}
+.leaf{transition:transform 1.5s cubic-bezier(.5,0,.2,1)}
+.l{transform-origin:75px 390px}.r{transform-origin:225px 390px}
+.open .l{transform:skewY(7deg) scaleX(.2)}.open .r{transform:skewY(-7deg) scaleX(.2)}
+#sun{transform:translateY(70px);transition:transform 2s .4s ease-out}.open #sun{transform:none}
+.knock{animation:k 2.8s infinite;transform-origin:150px 390px}.open .knock{animation:none}
+@keyframes k{0%,82%,100%{transform:none}86%,94%{transform:rotate(-.9deg)}90%,98%{transform:rotate(.9deg)}}
+#go{margin-top:14px}
+#clock{margin-top:10px;font-weight:600;font-variant-numeric:tabular-nums}
+
+section{padding:56px 16px;text-align:center}
+section>p{max-width:36ch;margin:10px auto 0}
+#lamps{background:var(--rasp)}
+#grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px;max-width:760px;margin:30px auto 22px}
+.lamp{height:186px;padding:16px 16px 30px;background:#64102f;color:#ffd9c4;clip-path:polygon(16% 0,84% 0,100% 72%,80% 100%,20% 100%,0 72%);font-weight:600;line-height:1.3;text-wrap:balance;transition:background .5s,color .5s;display:grid;place-items:center}
+.lamp:focus-visible{outline-offset:-8px}
+.lamp.on{background:radial-gradient(circle at 50% 90%,#fff0b8,#ffbd3d 48%,#ff9450);color:#4d0a30;animation:f 4s ease-in-out infinite}
+@keyframes f{50%{transform:translateY(-9px)}}
+#spin{background:var(--teal)}
+#wheel{position:relative;width:min(100%,350px);margin:28px auto 20px}
+#wheel svg{display:block;width:100%}
+#disc{transform-origin:160px 160px;transition:transform 4s cubic-bezier(.12,.7,.1,1)}
+#pick{min-height:56px;font-size:20px;font-weight:700;margin:16px auto 0}
+#letter{background:var(--gold);color:#4d0a30;padding-bottom:64px}
+#letter div{max-width:34em;margin:22px auto 26px;text-align:left;font-size:18px;display:grid;gap:14px}
+#sign{font:400 30px "Yatra One",serif}
+#letter .pill{background:#8c1746;color:var(--cream)}
+#letter :focus-visible{outline-color:#4d0a30}
+@media(min-width:700px){#grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-height:620px){h1{font-size:32px}#sky{padding-top:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<main>
+<div id="sky">
+  <svg id="land" viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path fill="#c93a5b" d="M0 150Q120 60 250 130T520 100T800 140V300H0Z"/>
+    <path fill="#8c1746" d="M0 210Q160 130 330 195T640 170T800 200V300H0Z"/>
+    <path fill="#4d0a30" d="M0 262Q200 220 400 246T800 250V300H0Z"/>
+  </svg>
+  <div aria-live="polite"><h1 id="title">Maitri, someone’s at the door</h1><p id="sub">They say they’re a brand new year, and they came just for you.</p></div>
+  <button id="door" aria-label="Open the door to 2027">
+    <svg viewBox="20 0 260 412" aria-hidden="true">
+      <defs>
+        <linearGradient id="dawn" x2="0" y2="1"><stop stop-color="#ff9a5c"/><stop offset="1" stop-color="#fff0b8"/></linearGradient>
+        <clipPath id="arch"><path d="M75 390V170Q75 122 112 104Q138 92 150 62Q162 92 188 104Q225 122 225 170V390Z"/></clipPath>
+      </defs>
+      <ellipse cx="150" cy="396" rx="126" ry="12" fill="#2f051c"/>
+      <g class="knock">
+        <path fill="#fff3dc" d="M42 390V52Q42 34 60 34H112Q138 30 150 6Q162 30 188 34H240Q258 34 258 52V390Z"/>
+        <path fill="#f3d3ae" d="M225 34H240Q258 34 258 52V390H238V60Z"/>
+        <path fill="#0e8a87" d="M60 390V164Q60 112 104 92Q134 78 150 42Q166 78 196 92Q240 112 240 164V390Z"/>
+        <g clip-path="url(#arch)">
+          <path fill="url(#dawn)" d="M70 50H230V395H70Z"/>
+          <g id="sun"><circle cx="150" cy="232" r="54" fill="#f0606b"/><text x="150" y="247" text-anchor="middle" font-family="Yatra One,serif" font-size="42" fill="#fff3dc">2027</text></g>
+          <path fill="#c93a5b" d="M70 300Q110 262 150 292T230 280V395H70Z"/><path fill="#8c1746" d="M70 340Q130 305 230 338V395H70Z"/>
+          <path fill="#ffbd3d" d="M140 312H156Q150 340 192 392H104Q150 345 140 312Z"/>
+          <g id="leaves"></g>
+        </g>
+        <g id="toran"></g>
+        <path fill="#fff3dc" d="M30 388H270V402H30Z"/><path fill="#f3d3ae" d="M30 398H270V404H30Z"/>
+      </g>
+    </svg>
+  </button>
+  <button class="pill" id="go">Open the door</button>
+  <p id="clock">&nbsp;</p>
+</div>
+
+<section id="lamps"><h2>Six wishes for your 2027</h2><p>Tap a lantern to light it.</p><div id="grid"></div><p id="count" aria-live="polite">0 of 6 lit</p></section>
+
+<section id="spin"><h2>What do we do first?</h2><p>The wheel decides. No arguing with the wheel.</p>
+  <div id="wheel"><svg viewBox="0 0 320 330" role="img" aria-label="Wheel of date ideas"><g transform="translate(0 10)"><circle cx="160" cy="160" r="158" fill="#fff3dc"/><g id="disc"></g><circle cx="160" cy="160" r="24" fill="#fff3dc"/><path fill="#8c1746" d="M160 171l-10-10a6.500 6.500 0 0 1 10-8a6.500 6.500 0 0 1 10 8Z"/></g><path fill="#4d0a30" d="M146 0H174L160 24Z"/></svg></div>
+  <button class="pill" id="turn">Spin the wheel</button><p id="pick" aria-live="polite"></p></section>
+
+<section id="letter"><h2>Dear Maitri,</h2>
+  <div><p>Your name means friendship and loving-kindness. Whoever chose it knew exactly what they were doing.</p>
+  <p>Thank you for being my favourite person in every ordinary day of this year. I can’t wait for the big moments ahead, but I’m just as excited for the small ones: the chai, the silly jokes, the “have you reached home?” messages.</p>
+  <p>Here’s to 2027, and to every year after it, with you.</p>
+  <p id="sign">Yours, Keval</p></div>
+  <button class="pill" id="boom">One more round of fireworks</button></section>
+</main>
+<script>{
+// Edit these to make it yours
+const WISHES=['Mornings that never rush you','Laughs that make your cheeks hurt','A trip you’ll talk about for years','Good news when you least expect it','Dessert first, no questions asked','Me, by your side for all of it'];
+const DATES=[['Sunrise chai','Sunrise chai it is. I’ll set the alarm.'],['Road trip','Road trip! You’re in charge of the playlist.'],['Dance class','Dance class. Your toes have my apologies.'],['Movie night','Movie night. You pick, I bring popcorn.'],['Cook together','We cook together. Backup plan: takeout.'],['Stargazing','Stargazing. Blankets and snacks included.']];
+const MIDNIGHT=new Date(2027,0,1); // midnight wherever she is
+
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const leaf=(c,x,k)=>`<g class="leaf ${c}"><path fill="#8c1746" d="M${x} 50h75v345h-75z"/><path fill="#a92452" d="M${x+10} 190h55v78h-55zM${x+10} 284h55v90h-55zM${x+10} 120h55v54h-55z"/><path fill="#c93a5b" d="M${x+37.500} 200l18 29-18 29-18-29zM${x+37.500} 296l18 33-18 33-18-33z"/><circle cx="${k}" cy="276" r="6" fill="#ffbd3d"/></g>`;
+$('leaves').innerHTML=leaf('l',75,142)+leaf('r',150,158);
+// Marigold garland: two swags and side strings
+let t='';const dot=(x,y,i)=>t+=`<circle cx="${x}" cy="${y}" r="7" fill="${i%2?'#ff8a3d':'#ffbd3d'}"/><circle cx="${x}" cy="${y}" r="2.500" fill="#d9572b"/>`;
+for(let i=0;i<=20;i++){const u=i%10/10;dot(50+i*10,56+(i==20?0:72*u*(1-u)),i)}
+for(const x of[50,250])for(let i=1;i<9;i++)dot(x,56+i*12,i);
+$('toran').innerHTML=t;
+
+// Fireworks
+const c=$('fx'),g=c.getContext('2d'),COL=['#ffbd3d','#fff3dc','#ff8fa0','#4fd6cf','#ff8a3d'];
+let P=[],run=0,last=0;
+const size=()=>{const d=Math.min(devicePixelRatio||1,2);c.width=innerWidth*d;c.height=innerHeight*d;g.setTransform(d,0,0,d,0,0)};
+size();addEventListener('resize',size);
+const burst=(x,y)=>{if(still)return;const k=COL[Math.random()*COL.length|0],s=130+Math.random()*110;
+  for(let i=0;i<46;i++){const a=i/46*6.283,v=s*(i%2?1:.6);P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,k:i%2?k:'#fff3dc'})}
+  P=P.slice(-700);if(!run){run=1;last=performance.now();requestAnimationFrame(tick)}};
+const tick=n=>{const d=Math.min((n-last)/1000,.04);last=n;g.clearRect(0,0,innerWidth,innerHeight);
+  P=P.filter(p=>(p.l-=d*.75)>0);g.lineWidth=3;g.lineCap='round';
+  for(const p of P){p.vx*=1-d*1.6;p.vy=p.vy*(1-d*1.6)+70*d;p.x+=p.vx*d;p.y+=p.vy*d;g.globalAlpha=p.l;g.strokeStyle=p.k;g.beginPath();g.moveTo(p.x,p.y);g.lineTo(p.x-p.vx*.07,p.y-p.vy*.07);g.stroke()}
+  g.globalAlpha=1;if(P.length)requestAnimationFrame(tick);else run=0};
+const show=n=>{for(let i=0;i<n;i++)setTimeout(()=>burst(innerWidth*(.12+Math.random()*.76),innerHeight*(.1+Math.random()*.45)),i*280)};
+
+// Door
+let open=false;
+const enter=()=>{if(open)return show(5);open=true;$('sky').classList.add('open');
+  $('title').textContent='Happy New Year, Maitri!';$('sub').textContent='2027 is lucky. It gets a whole year with you.';
+  $('go').textContent='More fireworks';$('door').setAttribute('aria-label','Set off more fireworks');setTimeout(()=>show(9),700)};
+$('door').onclick=$('go').onclick=enter;
+$('sky').addEventListener('click',e=>{if(open&&!e.target.closest('button'))burst(e.clientX,e.clientY)});
+
+// Countdown
+let before=Date.now()<MIDNIGHT;
+const clock=()=>{const s=Math.ceil((MIDNIGHT-Date.now())/1000);
+  if(s>0){const h=s/3600|0,m=(s%3600)/60|0;$('clock').textContent=`${h}h ${String(m).padStart(2,'0')}m ${String(s%60).padStart(2,'0')}s to midnight`}
+  else{$('clock').textContent='2027 is here. Scroll down for more';if(before){before=false;open?show(14):enter()}}};
+clock();setInterval(clock,1000);
+
+// Lanterns
+$('grid').innerHTML=WISHES.map((w,i)=>`<button class="lamp" id="lamp${i}" aria-label="Light lantern ${i+1}">Light me</button>`).join('');
+let lit=0;
+WISHES.forEach((w,i)=>$('lamp'+i).onclick=e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;
+  b.classList.add('on');b.textContent=w;b.removeAttribute('aria-label');b.style.animationDelay=-i*.7+'s';lit++;
+  $('count').textContent=lit<WISHES.length?`${lit} of ${WISHES.length} lit`:'All lit. May every one come true.';
+  if(lit==WISHES.length)show(7)});
+
+// Wheel
+const N=DATES.length,A=360/N,F=['#f0606b','#ffbd3d','#8c1746'],pt=a=>{a=(a-90)*Math.PI/180;return`${160+150*Math.cos(a)} ${160+150*Math.sin(a)}`};
+$('disc').innerHTML=DATES.map(([n],i)=>`<path fill="${F[i%3]}" d="M160 160L${pt(i*A)}A150 150 0 0 1 ${pt(i*A+A)}Z"/><g transform="translate(160 160) rotate(${(i+.5)*A-90})"><text x="83" y="6" text-anchor="middle" font-size="18" font-weight="700" fill="${i%3==2?'#fff3dc':'#4d0a30'}">${n}</text></g>`).join('');
+let rot=0;
+$('turn').onclick=()=>{const i=Math.random()*N|0,b=$('turn');b.disabled=true;$('pick').textContent='';
+  const want=360-(i+.5)*A;rot+=1800+((want-rot%360)+360)%360;$('disc').style.transform=`rotate(${rot}deg)`;
+  setTimeout(()=>{$('pick').textContent=DATES[i][1];b.disabled=false;b.textContent='Spin again';show(2)},still?0:4100)};
+$('boom').onclick=()=>show(12);
+}</script></body></html>
