@@ -160,6 +160,7 @@ h2:focus{outline:0}
 const WISHES=['Mornings that never rush you','Laughs that make your cheeks hurt','A trip you’ll talk about for years','Good news when you least expect it','Dessert first, no questions asked','Me, by your side for all of it'];
 const DATES=[['Sunrise chai','Sunrise chai it is. I’ll set the alarm.'],['Road trip','Road trip! You’re in charge of the playlist.'],['Dance class','Dance class. Your toes have my apologies.'],['Movie night','Movie night. You pick, I bring popcorn.'],['Cook together','We cook together. Backup plan: takeout.'],['Stargazing','Stargazing. Blankets and snacks included.']];
 const STEPS=['To make the chai when mornings are hard','To listen first and fix things second','To share dessert, even the last bite','To choose us on the busy days too','To love your family as my own','To laugh with you, and mostly at myself','To be your best friend. Your name asked for it first.'];
+const NEXT=['Come in, make a wish','It’s raining flowers','Now find my match','Take me on a date','Walk with me','Read my heart']; // button after each part
 const MIDNIGHT=new Date(2027,0,1); // midnight wherever she is
 
 const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -193,15 +194,15 @@ const paint=()=>{L.forEach((e,i)=>e.hidden=i>at);[...$('bar').children].forEach(
 const go=n=>{if(n>at){at=n;mem(n);paint()}const h=L[n].querySelector('h2');h.tabIndex=-1;h.focus({preventScroll:true});L[n].scrollIntoView({behavior:still?'auto':'smooth'});if(n==L.length-1)setTimeout(()=>show(10),900)};
 L.forEach((e,i)=>{if(!i)return;const last=i==L.length-1;
   e.insertAdjacentHTML('afterbegin',`<p class="lv">${last?'Level 7, the last one':`Level ${i+1} of ${L.length}`}</p>`);
-  if(!last){e.insertAdjacentHTML('beforeend','<button class="skip">Skip this level</button>');e.lastChild.onclick=()=>go(i+1)}});
-const win=i=>{const b=L[i].lastElementChild;b.className='pill next';b.textContent=i+2==L.length?'Open the last level':`On to level ${i+2}`;show(6)};
+  if(!last){e.insertAdjacentHTML('beforeend','<button class="skip">Skip, I’m impatient</button>');e.lastChild.onclick=()=>go(i+1)}});
+const win=i=>{const b=L[i].lastElementChild;b.className='pill next';b.textContent=NEXT[i];show(6)};
 paint();
 
 // Door
 let open=false;
 const enter=()=>{if(open)return show(5);open=true;if(!at)setTimeout(()=>show(9),700);$('sky').classList.add('open');
   $('title').textContent='Happy New Year... Dear Maitri';$('sub').textContent='2027 is lucky. It gets a whole year with you.';
-  $('go').textContent='On to level 2';$('door').setAttribute('aria-label','Set off more fireworks')};
+  $('go').textContent=NEXT[0];$('door').setAttribute('aria-label','Set off more fireworks')};
 $('door').onclick=enter;$('go').onclick=()=>open?go(1):enter();if(at)enter();
 $('sky').addEventListener('click',e=>{if(open&&!e.target.closest('button'))burst(e.clientX,e.clientY)});
 
